@@ -65,6 +65,32 @@ const formatSize = (bytes: number) =>
       ? `${(bytes / 1024).toFixed(0)} KB`
       : `${(bytes / 1024 / 1024).toFixed(1)} MB`;
 
+// "vor 3 Tagen" – grobe Altersangabe zum Erstelldatum.
+const relativeAge = (d: Date): string => {
+  const days = Math.floor((Date.now() - d.getTime()) / 864e5);
+  if (days < 1) return 'heute';
+  if (days === 1) return 'gestern';
+  if (days < 60) return `vor ${days} Tagen`;
+  const months = Math.floor(days / 30.44);
+  if (months < 24) return `vor ${months} Monaten`;
+  return `vor ${Math.floor(days / 365.25)} Jahren`;
+};
+
+// Datum + Uhrzeit; Werte können nach einem Server-Roundtrip Strings sein.
+const metaLine = (label: string, value: Date | string | null | undefined, withAge = false) => {
+  if (!value) return null;
+  const d = new Date(value);
+  if (Number.isNaN(d.getTime())) return null;
+  const text = d.toLocaleString('de-CH', {
+    day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit',
+  });
+  return (
+    <span className="detail-meta-item" title={d.toISOString()}>
+      {label}: {text}{withAge && ` (${relativeAge(d)})`}
+    </span>
+  );
+};
+
 export default function TaskDetailPanel({ task, bulkSelectedIds }: TaskDetailPanelProps) {
   const updateTask = useStore((s) => s.updateTask);
   const bulkUpdate = useStore((s) => s.bulkUpdate);
@@ -1155,6 +1181,13 @@ export default function TaskDetailPanel({ task, bulkSelectedIds }: TaskDetailPan
             </div>
             {evnError && <p className="detail-evernote-error">{evnError}</p>}
           </div>
+        </div>
+
+        {/* Erstellt / zuletzt geändert: wie alt ist der Task? */}
+        <div className="detail-meta">
+          {metaLine('Erstellt', task.createdAt, true)}
+          {metaLine('Geändert', task.updatedAt)}
+          {task.completed && task.completedAt && metaLine('Erledigt', task.completedAt)}
         </div>
       </div>
 
