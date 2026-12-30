@@ -1,5 +1,5 @@
 {
-  "updated": "2026-10-10",
+  "updated": "2026-12-30",
   "hinweis": "Zentrale Testfalldatenbank. Auto-Fälle werden von scripts/run-tests.mjs aktualisiert; manuelle Läufe trägt der Test-Manager ein. Anzeige: Web-App → 🧪 Testreport.",
   "cases": [
     {
@@ -1654,6 +1654,38 @@
           "datum": "2026-09-24",
           "ergebnis": "pass",
           "bemerkung": "Rauchtest apps/gpt-actions/smoke.mjs 22/22 gegen Dev (dev.db): Auth (ohne/falsch/richtig Key), kein DELETE, alle 12 Routen inkl. Task-Referenz per id/Nummer/#Nummer, Planen-Invariante, Tagesplan-Gruppen, Suche, abhaken, Fehlertexte (404/400). Offen: Anwender-Nachweis in einem echten Custom GPT (User, AC-13) — Voraussetzung ist ein aktiver Cloudflare Tunnel."
+        }
+      ]
+    },
+    {
+      "id": "TC-A14",
+      "bereich": "Auto-Tests",
+      "titel": "#167 Task-Detail: Erstellt/Geändert – Format, Alter in Kalendertagen, ungültige Werte",
+      "erwartung": "formatDateTime liefert TT.MM.JJJJ, HH:MM; relativeAge rechnet in Kalendertagen (gestern 23:00 → heute 08:00 = gestern), ab 60 Tagen Monate, ab 24 Monaten Jahre, nie „vor 1 Monaten/Jahren“; toValidDate liest ISO-Strings und verwirft leere/ungültige Werte.",
+      "typ": "auto",
+      "quelle": "scripts/taskmeta.test.ts",
+      "regression": true,
+      "laeufe": [
+        {
+          "datum": "2026-12-30",
+          "ergebnis": "pass",
+          "bemerkung": "18/18"
+        }
+      ]
+    },
+    {
+      "id": "TC-M69",
+      "bereich": "Runde 9",
+      "titel": "#167 Task-Detail zeigt Erstellt/Geändert/Erledigt unten im Panel",
+      "erwartung": "Task öffnen → unten Meta-Zeile „Erstellt: TT.MM.JJJJ, HH:MM (Alter)“ und „Geändert: …“; bei erledigtem Task zusätzlich „Erledigt: …“, bei offenem nicht. Tooltip zeigt ISO-Zeitstempel. Nach Bearbeiten springt „Geändert“ auf jetzt, „Erstellt“ bleibt.",
+      "typ": "manuell",
+      "quelle": "docs/pipeline/issue-167-task-erstelldatum.md",
+      "regression": true,
+      "laeufe": [
+        {
+          "datum": "2026-12-30",
+          "ergebnis": "pass",
+          "bemerkung": "Dev (localhost:5173, dev.db): neuer Task → Erstellt/Geändert 11:51 (heute), kein Erledigt; Titel bearbeitet → Geändert 11:52, Erstellt unverändert; abgehakt → Erledigt 11:52. Tooltips = ISO-Zeitstempel. Alter Task: „vor 3 Monaten“."
         }
       ]
     }

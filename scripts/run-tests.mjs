@@ -22,6 +22,7 @@ const AUTO_CASES = [
   { id: 'TC-A11', cmd: 'npx tsx scripts/mcp.test.ts' },
   { id: 'TC-A12', cmd: 'npx tsx scripts/gpt-actions.test.ts' },
   { id: 'TC-A13', cmd: 'npx tsx scripts/tasknumber.test.ts' },
+  { id: 'TC-A14', cmd: 'npx tsx scripts/taskmeta.test.ts' },
   { id: 'TC-A04', cmd: 'npm run build', build: true },
   { id: 'TC-A05', cmd: 'npm run build:mobile', build: true },
 ];
