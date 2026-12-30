@@ -64,6 +64,7 @@
   - Save button
   - Delete button
   - Close button (✕)
+- **Meta-Zeile (#167)**: unten im Panel `Erstellt: TT.MM.JJJJ, HH:MM (Alter)`, `Geändert: …` und bei erledigten Tasks `Erledigt: …`; Tooltip mit ISO-Zeitstempel. Logik in `src/taskMeta.ts`.
 - **Status**: ✅ UI complete, backend integration pending
 
 ### 5. State Management (Zustand)

@@ -21,6 +21,7 @@ Alle neuen Feature-Ideen, Requests, Bugs — unpriorisiert.
 - [x] **ChatGPT-Zugriff auf SelfManaged (Custom GPT Actions)** — User will Tasks nicht nur über Claude (MCP, #88), sondern auch über ChatGPT lesen/anlegen/planen/abhaken/sternen können. Verwandt mit dem 2026-09-14 als "nicht geplant" geschlossenen #89 (damals: Handy-Zugriff war nie Ziel) — heute expliziter neuer Wunsch mit anderem Ziel (ChatGPT statt Handy). User-Entscheidungen 2026-09-24 bindend: Custom GPT Actions (REST/OpenAPI, kein Remote-MCP), Server muss internet-erreichbar sein (Tunnel/Reverse-Proxy + TLS), neues Issue statt #89-Reaktivierung. → triagiert, siehe Eintrag „In Bearbeitung".
 - [x] **Web/PROD: Kopfzeile überlappt mit fixem Abmelden-Button** — User meldet (Screenshot Desktop-Web, PROD/Appwrite-Login aktiv, 2026-09-29): In der Kopfzeile jeder Ansicht (Beispiel "Next Week") ragt die rechte Button-Reihe (Refresh-Icon, Pomodoro-Widget, Stats-Pille) bis unter/hinter den fix positionierten "Abmelden"-Button. Gewünscht: Die gesamte rechte Kopfzeilen-Reihe so weit nach links verschieben, dass ihr rechtestes Element auf Höhe der linken Kante des "Hinzufügen"-Buttons (Zeile darunter) endet — analog zum bereits bestehenden Fix für das Task-Detail-Panel (`src/components/AuthGate.css` Zeile 47-55, `.has-prod-logout .panel-header-actions { margin-right: 90px }`), der aber nur das Detail-Panel abdeckt, nicht die Haupt-Kopfzeile (`.task-header-right` in `src/App.tsx` Zeile 543ff). → triagiert, siehe Backlog TIER-1/Bugfix.
 - [x] **Mobile: Tages-Übersicht-Benachrichtigung ohne Taskname & ohne Tap-Deeplink** — User meldet (Screenshot Android, 2026-09-29): Die tägliche 08:00-Sammel-Benachrichtigung ("SelfManaged" / "1 Aufgabe heute fällig") nennt den Tasknamen nicht und springt beim Antippen nicht in den Task. Ursache lokalisiert in `apps/mobile/src/notifications.ts` Zeile 125-133 (`SUMMARY_ID`-Notification): Body ist generischer Zähltext, kein `extra.taskId` gesetzt — im Unterschied zu den Einzel-Reminder-Notifications direkt darüber (Zeile 108-123), die bereits Tasknamen im Titel und `extra: { taskId }` fürs Deep-Linking haben (Tap-Handler existiert schon: `onReminderTap()`). Gewünschtes Verhalten: Bei genau 1 fälligem Task steht dessen Name in der Benachrichtigung; Antippen öffnet die App direkt im Task. → triagiert, siehe Backlog TIER-4.
+- [x] **Task-Detail: Erstellt-/Geändert-Datum** — User 2026-12-30: In den Task-Details ist nicht sichtbar, wann ein Task erstellt/zuletzt geändert wurde; gewünscht Datum + Uhrzeit, um das Alter zu sehen. → #167, erledigt (siehe Completed).
 
 ---
 
@@ -174,6 +175,7 @@ Archive of finished features.
 | 013 | Keyboard Shortcuts | 2026-06-18 | docs/pipeline/13-shortcuts.md |
 | 014 | Nozbe-Exact UI Polish | 2026-06-18 | docs/pipeline/14-ui-polish.md |
 | 015 | App-Logo & Icons (SelfManaged) | 2026-07-16 | #49 / PR #50 / docs/pipeline/app-logo.md |
+| 016 | Task-Detail: Erstellt-/Geändert-/Erledigt-Datum | 2026-12-30 | #167 / PR #166, #168 / docs/pipeline/issue-167-task-erstelldatum.md |
 
 ---
 

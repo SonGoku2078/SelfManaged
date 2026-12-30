@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased] - 2026-12-30
+
+### Added
+- **Task-Detail: Erstellt-/Geändert-/Erledigt-Datum** (#167) — Meta-Zeile unten im Detail-Panel mit Datum, Uhrzeit und Alter (`heute`, `gestern`, `vor N Tagen/Monaten/Jahren`). Deployt als `appwrite-v26`.
+
+### Fixed
+- Altersangabe: Kalendertage statt 24-h-Fenster; Monate/Jahre gerundet (kein „vor 1 Monaten“). Deploy `appwrite-v27`.
+
 ## [1.2.0] - 2026-06-18
 
 ### Tier-2, Tier-3 & Tier-4 features (local-first, no backend)
